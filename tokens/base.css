@@ -1,0 +1,69 @@
+/*
+ * Reset & Base Styles
+ *
+ * Terminal defaults. No framework. No utility classes.
+ * Just the raw materials.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-ligatures: contextual;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+/* ── Links ── */
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-ansi-bright-cyan);
+}
+
+/* ── Code ── */
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-variant-ligatures: contextual;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+/* ── Horizontal Rule ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-subtle);
+  margin: var(--space-6) 0;
+}
+
+/* ── Images ── */
+img {
+  max-width: 100%;
+  display: block;
+}

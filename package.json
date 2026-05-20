@@ -1,0 +1,17 @@
+{
+  "name": "@keagan/design-system",
+  "version": "0.1.0",
+  "description": "Terminal-first design tokens. ANSI palette. Monospace. No framework.",
+  "main": "tokens/index.css",
+  "files": [
+    "tokens/"
+  ],
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "terminal",
+    "ansi",
+    "monospace"
+  ],
+  "license": "MIT"
+}

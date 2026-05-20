@@ -1,0 +1,21 @@
+/*
+ * Spacing Tokens — 8px Grid
+ *
+ * Terminal aesthetic: tight, efficient, no wasted space.
+ * Base unit: 8px. Scale: 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64
+ */
+
+:root {
+  --space-0:   0px;
+  --space-1:   2px;
+  --space-2:   4px;
+  --space-3:   8px;
+  --space-4:   12px;
+  --space-5:   16px;
+  --space-6:   24px;
+  --space-7:   32px;
+  --space-8:   48px;
+  --space-9:   64px;
+  --space-10:  96px;
+  --space-11:  128px;
+}

@@ -1,0 +1,70 @@
+/*
+ * Color Tokens — ANSI Terminal Palette
+ *
+ * Two base colors: bg and fg. That's the terminal.
+ * Seven ANSI accents. Color is scarce. Use it with intent.
+ *
+ * Light mode: swap bg and fg. ANSI values stay the same.
+ */
+
+:root {
+  /* ── Base ── */
+  --color-bg:         #0a0a0a;
+  --color-fg:         #e0e0e0;
+
+  /* ── ANSI Palette (classic terminal values) ── */
+  --color-ansi-black:   #000000;
+  --color-ansi-red:     #aa0000;
+  --color-ansi-green:   #00aa00;
+  --color-ansi-yellow:  #aa5500;
+  --color-ansi-blue:    #0000aa;
+  --color-ansi-magenta: #aa00aa;
+  --color-ansi-cyan:    #00aaaa;
+  --color-ansi-white:   #aaaaaa;
+
+  /* ── Bright ANSI ── */
+  --color-ansi-bright-black:   #555555;
+  --color-ansi-bright-red:     #ff5555;
+  --color-ansi-bright-green:   #55ff55;
+  --color-ansi-bright-yellow:  #ffff55;
+  --color-ansi-bright-blue:    #5555ff;
+  --color-ansi-bright-magenta: #ff55ff;
+  --color-ansi-bright-cyan:    #55ffff;
+  --color-ansi-bright-white:   #ffffff;
+
+  /* ── Semantic mappings ── */
+  --color-text-primary:   var(--color-fg);
+  --color-text-secondary: var(--color-ansi-bright-black);
+  --color-text-muted:     var(--color-ansi-bright-black);
+  --color-text-inverse:   var(--color-bg);
+
+  --color-border:         var(--color-fg);
+  --color-border-subtle:  var(--color-ansi-bright-black);
+
+  --color-surface:        var(--color-bg);
+  --color-surface-raised: var(--color-ansi-bright-black);
+
+  --color-accent:         var(--color-ansi-cyan);
+  --color-success:        var(--color-ansi-green);
+  --color-error:          var(--color-ansi-red);
+  --color-warning:        var(--color-ansi-yellow);
+  --color-info:           var(--color-ansi-blue);
+  --color-highlight:      var(--color-ansi-magenta);
+}
+
+/* ── Light Mode ── */
+[data-theme="light"] {
+  --color-bg:         #e0e0e0;
+  --color-fg:         #0a0a0a;
+
+  --color-text-primary:   var(--color-fg);
+  --color-text-secondary: #555555;
+  --color-text-muted:     #777777;
+  --color-text-inverse:   var(--color-bg);
+
+  --color-border:         var(--color-fg);
+  --color-border-subtle:  #999999;
+
+  --color-surface:        var(--color-bg);
+  --color-surface-raised: #d0d0d0;
+}

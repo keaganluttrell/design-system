@@ -1,0 +1,35 @@
+/*
+ * Typography Tokens — Monospace Only
+ *
+ * One font family. Hierarchy through size and color, not weight.
+ * Ligatures enabled for code aesthetics.
+ *
+ * Scale: 12 / 14 / 16 / 20 / 24 / 32 / 48
+ * Line-height: tight for headings, relaxed for body.
+ */
+
+:root {
+  /* ── Font Family ── */
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+
+  /* ── Font Sizes ── */
+  --text-xs:    0.75rem;   /* 12px */
+  --text-sm:    0.875rem;  /* 14px */
+  --text-base:  1rem;      /* 16px */
+  --text-lg:    1.25rem;   /* 20px */
+  --text-xl:    1.5rem;    /* 24px */
+  --text-2xl:   2rem;      /* 32px */
+  --text-3xl:   3rem;      /* 48px */
+
+  /* ── Line Heights ── */
+  --leading-tight:    1.1;
+  --leading-snug:     1.25;
+  --leading-normal:   1.5;
+  --leading-relaxed:  1.75;
+
+  /* ── Letter Spacing ── */
+  --tracking-tight:   -0.025em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.1em;
+}

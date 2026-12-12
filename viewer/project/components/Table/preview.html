@@ -3,16 +3,28 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage"><div class="k-table-wrap"><table class="k-table">
-  <thead><tr><th>Guest</th><th>Villa</th><th>Status</th><th class="num">Balance</th></tr></thead>
-  <tbody>
-    <tr><td>Avery Chen</td><td>Treehouse 4</td><td><span class="k-status" data-tone="success">Paid</span></td><td class="num">$0.00</td></tr>
-    <tr><td>Jordan Ellis</td><td>Villa 7</td><td><span class="k-status">Deposit</span></td><td class="num">$850.00</td></tr>
-    <tr><td>Sam Ortiz</td><td>Treehouse 2</td><td><span class="k-status" data-tone="destructive">Card declined</span></td><td class="num">$1,250.00</td></tr>
-  </tbody>
-</table></div></div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+const rows = [
+  ["Avery Chen", "Treehouse 4", "Paid", "success", "$0.00"],
+  ["Jordan Ellis", "Villa 7", "Deposit", "", "$850.00"],
+  ["Sam Ortiz", "Treehouse 2", "Card declined", "destructive", "$1,250.00"],
+];
+const dot = { success: "bg-success", destructive: "bg-destructive", "": "bg-muted-foreground" };
+function Preview() {
+  return h("div", { className: "p-4" },
+    h(K.Table, null,
+      h(K.TableHeader, null, h(K.TableRow, null, h(K.TableHead, null, "Guest"), h(K.TableHead, null, "Villa"), h(K.TableHead, null, "Status"), h(K.TableHead, { className: "text-right" }, "Balance"))),
+      h(K.TableBody, null, rows.map(([g, v, s, tone, b]) => h(K.TableRow, { key: g },
+        h(K.TableCell, null, g), h(K.TableCell, null, v),
+        h(K.TableCell, null, h("span", { className: "inline-flex items-center gap-1 text-label" + (tone === "destructive" ? " text-destructive" : "") }, h("span", { className: "size-1.5 rounded-full " + dot[tone] }), s)),
+        h(K.TableCell, { className: "text-right" }, b))))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

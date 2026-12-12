@@ -3,12 +3,18 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage">
-  <label class="k-row"><input type="checkbox" class="k-check" checked> Late checkout</label>
-  <label class="k-row"><input type="checkbox" class="k-check"> Airport pickup</label>
-</div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+function Preview() {
+  return h("div", { className: "flex flex-wrap items-center gap-8 p-4" },
+    h(K.Field, { orientation: "horizontal", className: "w-auto" }, h(K.Checkbox, { id: "a", defaultChecked: true }), h(K.FieldLabel, { htmlFor: "a", className: "text-body font-normal" }, "Send receipt")),
+    h(K.Field, { orientation: "horizontal", className: "w-auto" }, h(K.Checkbox, { id: "b" }), h(K.FieldLabel, { htmlFor: "b", className: "text-body font-normal" }, "Late checkout")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

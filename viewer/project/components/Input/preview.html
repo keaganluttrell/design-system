@@ -1,15 +1,21 @@
-<!-- @dsCard group="Inputs" height=96 -->
+<!-- @dsCard group="Inputs" height=150 -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage">
-  <input class="k-input" style="width:240px" placeholder="Guest name">
-  <input class="k-input" style="width:240px" value="Avery Chen">
-  <input class="k-input" style="width:120px;text-align:right" value="1,250.00" inputmode="decimal">
-</div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+function Preview() {
+  return h("div", { className: "flex flex-wrap items-start gap-4 p-4" },
+    h("div", { className: "w-70" }, h(K.Input, { placeholder: "Search guests" })),
+    h("div", { className: "w-70" }, h(K.Input, { defaultValue: "Avery Chen" })),
+    h("div", { className: "w-70" }, h(K.Input, { defaultValue: "Locked", disabled: true })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

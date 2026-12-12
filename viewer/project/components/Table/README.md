@@ -2,7 +2,6 @@
 
 Rows of records to scan and compare.
 
-- Text left, numbers right, tabular figures.
-- Header row on `muted`, rows separated by `border`.
+- Text left, numbers right (`text-right`), tabular figures.
 - Status is a word with a small dot. Only failure gets colour (`destructive`); success gets a green dot at most.
-- Wrap in a horizontal scroller on small screens.
+- It scrolls sideways on small screens. For a list of records on a phone, prefer dense rows (Patterns).

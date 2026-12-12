@@ -3,15 +3,24 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-scrim">
-  <div class="k-float k-dialog" role="dialog" aria-labelledby="t">
-    <h3 id="t">Cancel this stay?</h3>
-    <p>Avery Chen, Treehouse 4, Mar 14–17. The $400 deposit is refunded to the card on file.</p>
-    <div class="k-actions"><button class="k-btn k-btn-outline">Keep stay</button><button class="k-btn k-btn-destructive">Cancel stay</button></div>
-  </div>
-</div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+function Preview() {
+  return h(K.Dialog, { defaultOpen: true },
+    h(K.DialogTrigger, { render: h(K.Button, { variant: "outline", className: "m-4" }) }, "Cancel stay\u2026"),
+    h(K.DialogContent, null,
+      h(K.DialogHeader, null,
+        h(K.DialogTitle, null, "Cancel this stay?"),
+        h(K.DialogDescription, null, "Avery Chen, Treehouse 4, Mar 14\u201317. The $400 deposit is refunded to the card on file.")),
+      h(K.DialogFooter, null,
+        h(K.DialogClose, { render: h(K.Button, { variant: "outline" }) }, "Keep stay"),
+        h(K.Button, { variant: "destructive" }, "Cancel stay"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

@@ -3,15 +3,29 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage">
-  <div class="k-float k-pop">
-    <span class="k-label">Balance due</span>
-    <span style="font:600 28px/32px var(--font-sans);letter-spacing:-0.02em">$850.00</span>
-    <span class="k-note">Deposit $400.00 paid Mar 2</span>
-  </div>
-</div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+// Open just after mount: a popup open on the very first render has no anchor to position against yet.
+function useOpenAfterMount() {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => { const t = setTimeout(() => setOpen(true), 50); return () => clearTimeout(t); }, []);
+  return [open, setOpen];
+}
+function Preview() {
+  const [open, setOpen] = useOpenAfterMount();
+  return h("div", { className: "p-4" },
+    h(K.Popover, { open, onOpenChange: setOpen },
+      h(K.PopoverTrigger, { render: h(K.Button, { variant: "outline" }) }, "Deposit"),
+      h(K.PopoverContent, { align: "start" },
+        h(K.PopoverHeader, null,
+          h(K.PopoverTitle, null, "Deposit paid"),
+          h(K.PopoverDescription, null, "$400 on Mar 2, card ending 4242.")))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

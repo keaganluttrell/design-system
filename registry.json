@@ -7,22 +7,74 @@
       "name": "app-defaults",
       "type": "registry:item",
       "title": "Keagan app defaults",
-      "description": "The core 12 components and DESIGN.md. Install theme and font-inter after it.",
-      "registryDependencies": [
-        "button",
-        "input",
-        "field",
-        "select",
-        "checkbox",
-        "switch",
-        "dialog",
-        "dropdown-menu",
-        "popover",
-        "table",
-        "tabs",
-        "skeleton"
+      "description": "The core 12 components, built to DESIGN.md, and DESIGN.md itself. Install theme and font-inter after it.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.91.0"
       ],
       "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
         {
           "path": "DESIGN.md",
           "type": "registry:file",
@@ -34,7 +86,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Keagan theme",
-      "description": "Colours, radius, shadow and easing from tokens.json (v0.2.0).",
+      "description": "Colours, type scale, radius, shadow, control size and motion from tokens.json (v0.3.0). Removes every Tailwind default outside the system.",
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",
@@ -83,9 +135,81 @@
           "color-chart-3": "var(--chart-3)",
           "color-chart-4": "var(--chart-4)",
           "color-chart-5": "var(--chart-5)",
+          "text-xs": "initial",
+          "text-xs--line-height": "initial",
+          "text-sm": "initial",
+          "text-sm--line-height": "initial",
+          "text-base": "initial",
+          "text-base--line-height": "initial",
+          "text-lg": "initial",
+          "text-lg--line-height": "initial",
+          "text-xl": "initial",
+          "text-xl--line-height": "initial",
+          "text-2xl": "initial",
+          "text-2xl--line-height": "initial",
+          "text-3xl": "initial",
+          "text-3xl--line-height": "initial",
+          "text-4xl": "initial",
+          "text-4xl--line-height": "initial",
+          "text-5xl": "initial",
+          "text-5xl--line-height": "initial",
+          "text-6xl": "initial",
+          "text-6xl--line-height": "initial",
+          "text-7xl": "initial",
+          "text-7xl--line-height": "initial",
+          "text-8xl": "initial",
+          "text-8xl--line-height": "initial",
+          "text-9xl": "initial",
+          "text-9xl--line-height": "initial",
+          "font-weight-thin": "initial",
+          "font-weight-extralight": "initial",
+          "font-weight-light": "initial",
+          "font-weight-medium": "initial",
+          "font-weight-bold": "initial",
+          "font-weight-extrabold": "initial",
+          "font-weight-black": "initial",
+          "radius-xs": "initial",
+          "radius-md": "initial",
+          "radius-2xl": "initial",
+          "radius-3xl": "initial",
+          "radius-4xl": "initial",
+          "shadow-2xs": "initial",
+          "shadow-xs": "initial",
+          "shadow-sm": "initial",
+          "shadow-md": "initial",
+          "shadow-lg": "initial",
+          "shadow-xl": "initial",
+          "shadow-2xl": "initial",
+          "inset-shadow-2xs": "initial",
+          "inset-shadow-xs": "initial",
+          "inset-shadow-sm": "initial",
+          "drop-shadow-xs": "initial",
+          "drop-shadow-sm": "initial",
+          "drop-shadow-md": "initial",
+          "drop-shadow-lg": "initial",
+          "drop-shadow-xl": "initial",
+          "drop-shadow-2xl": "initial",
+          "text-shadow-2xs": "initial",
+          "text-shadow-xs": "initial",
+          "text-shadow-sm": "initial",
+          "text-shadow-md": "initial",
+          "text-shadow-lg": "initial",
+          "shadow-inner": "initial",
+          "text-label": "12px",
+          "text-label--line-height": "16px",
+          "text-body": "16px",
+          "text-body--line-height": "24px",
+          "text-heading": "20px",
+          "text-heading--line-height": "28px",
+          "text-display": "28px",
+          "text-display--line-height": "32px",
+          "font-weight-normal": "400",
+          "font-weight-semibold": "600",
           "radius-sm": "4px",
+          "radius-lg": "var(--radius)",
           "radius-xl": "8px",
           "shadow-float": "var(--float-shadow)",
+          "spacing-control": "var(--control)",
           "ease-out": "cubic-bezier(0.2, 0, 0, 1)"
         },
         "light": {
@@ -136,6 +260,7 @@
           "chart-4": "var(--ansi-bright-magenta)",
           "chart-5": "var(--ansi-bright-cyan)",
           "radius": "6px",
+          "control": "40px",
           "float-shadow": "0 8px 24px -8px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.08)"
         },
         "dark": {
@@ -190,8 +315,24 @@
       },
       "css": {
         "@layer base": {
+          "html": {
+            "font-size-adjust": "0.546"
+          },
           "body": {
             "font-variant-numeric": "tabular-nums"
+          }
+        },
+        "@media (pointer: coarse)": {
+          ":root": {
+            "--control": "44px"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, ::before, ::after": {
+            "animation-duration": "0.01ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.01ms !important",
+            "scroll-behavior": "auto !important"
           }
         }
       }

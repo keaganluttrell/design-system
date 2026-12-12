@@ -3,29 +3,30 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage" style="display:grid;gap:16px">
-  <div class="k-col">
-    <span class="k-label">Fixed: chevrons stay put</span>
-    <div style="display:flex;align-items:center;gap:8px">
-      <button class="k-btn k-btn-outline k-btn-icon" id="prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4L6 8l4 4"/></svg></button>
-      <span id="mon" style="display:inline-block;width:9.5ch;text-align:center;font-weight:600"></span>
-      <button class="k-btn k-btn-outline k-btn-icon" id="next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg></button>
-    </div>
-  </div>
-  <div class="k-col">
-    <span class="k-label" style="color:var(--muted-foreground)">Not this: the chevron moves with the word</span>
-    <div style="display:flex;align-items:center;gap:8px;color:var(--muted-foreground)">
-      <span class="k-btn k-btn-outline k-btn-icon" style="pointer-events:none">‹</span><span id="bad" style="font-weight:600"></span><span class="k-btn k-btn-outline k-btn-icon" style="pointer-events:none">›</span>
-    </div>
-  </div>
-</div>
+<div id="root"></div>
 <script>
 {
-  var M=['January','February','March','April','May','June','July','August','September','October','November','December'], i=8;
-  function show(){ document.getElementById('mon').textContent=M[i]; document.getElementById('bad').textContent=M[i]; }
-  document.getElementById('next').onclick=function(){ i=(i+1)%12; show(); };
-  document.getElementById('prev').onclick=function(){ i=(i+11)%12; show(); };
-  show();
+const h = React.createElement;
+const K = window.Keagan;
+const M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function Chevron(d) { return h("svg", { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5 }, h("path", { d })); }
+function Preview() {
+  const [i, setI] = React.useState(8);
+  return h("div", { className: "grid gap-4 p-4" },
+    h("div", { className: "grid gap-2" },
+      h("span", { className: "text-label font-semibold" }, "Fixed: chevrons stay put"),
+      h("div", { className: "flex items-center gap-2" },
+        h(K.Button, { variant: "outline", size: "icon", "aria-label": "Previous month", onClick: () => setI((i + 11) % 12) }, Chevron("M10 4L6 8l4 4")),
+        h("span", { className: "inline-block w-[9.5ch] text-center font-semibold" }, M[i]),
+        h(K.Button, { variant: "outline", size: "icon", "aria-label": "Next month", onClick: () => setI((i + 1) % 12) }, Chevron("M6 4l4 4-4 4")))),
+    h("div", { className: "grid gap-2 text-muted-foreground" },
+      h("span", { className: "text-label font-semibold" }, "Not this: the chevron moves with the word"),
+      h("div", { className: "pointer-events-none flex items-center gap-2" },
+        h(K.Button, { variant: "outline", size: "icon", tabIndex: -1 }, Chevron("M10 4L6 8l4 4")),
+        h("span", { className: "font-semibold" }, M[i]),
+        h(K.Button, { variant: "outline", size: "icon", tabIndex: -1 }, Chevron("M6 4l4 4-4 4")))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
 }
 </script>
 </body>

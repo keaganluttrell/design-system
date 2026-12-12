@@ -3,17 +3,30 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage">
-  <div class="k-float k-menu" role="menu">
-    <div class="k-item" data-active>Edit stay <kbd>E</kbd></div>
-    <div class="k-item">Move dates <kbd>M</kbd></div>
-    <div class="k-item">Send pay link</div>
-    <div class="k-sep"></div>
-    <div class="k-item" data-danger>Cancel stay</div>
-  </div>
-</div>
+<div id="root"></div>
 <script>
-/* static */
+{
+const h = React.createElement;
+const K = window.Keagan;
+// Open just after mount: a popup open on the very first render has no anchor to position against yet.
+function useOpenAfterMount() {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => { const t = setTimeout(() => setOpen(true), 50); return () => clearTimeout(t); }, []);
+  return [open, setOpen];
+}
+function Preview() {
+  const [open, setOpen] = useOpenAfterMount();
+  return h("div", { className: "p-4" },
+    h(K.DropdownMenu, { open, onOpenChange: setOpen },
+      h(K.DropdownMenuTrigger, { render: h(K.Button, { variant: "outline" }) }, "Actions"),
+      h(K.DropdownMenuContent, { className: "w-56" },
+        h(K.DropdownMenuItem, null, "Move stay", h(K.DropdownMenuShortcut, null, "M")),
+        h(K.DropdownMenuItem, null, "Send receipt"),
+        h(K.DropdownMenuSeparator),
+        h(K.DropdownMenuItem, { variant: "destructive" }, "Cancel stay"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
+}
 </script>
 </body>
 </html>

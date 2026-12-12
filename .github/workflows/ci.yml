@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Generated files are current, no forbidden classes, components type-check.
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      # Installs this commit into a fresh shadcn app and checks DESIGN.md's rules in a browser.
+      - run: npm test

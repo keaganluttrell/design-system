@@ -3,18 +3,20 @@
 <html>
 <head><meta charset="utf-8"></head>
 <body>
-<div class="k-stage">
-  <div class="k-tabs" role="tablist" id="tabs">
-    <button class="k-tab" role="tab" aria-selected="true" data-label="Today"><span>Today</span></button>
-    <button class="k-tab" role="tab" aria-selected="false" data-label="This week"><span>This week</span></button>
-    <button class="k-tab" role="tab" aria-selected="false" data-label="September"><span>September</span></button>
-  </div>
-</div>
+<div id="root"></div>
 <script>
 {
-  var t=document.getElementById('tabs');
-  t.addEventListener('click',function(e){ var b=e.target.closest('.k-tab'); if(!b) return;
-    t.querySelectorAll('.k-tab').forEach(function(x){ x.setAttribute('aria-selected', x===b ? 'true' : 'false'); }); });
+const h = React.createElement;
+const K = window.Keagan;
+function Preview() {
+  return h("div", { className: "p-4" },
+    h(K.Tabs, { defaultValue: "today" },
+      h(K.TabsList, null,
+        h(K.TabsTrigger, { value: "today" }, "Today"),
+        h(K.TabsTrigger, { value: "week" }, "This week"),
+        h(K.TabsTrigger, { value: "sep" }, "September"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Preview));
 }
 </script>
 </body>

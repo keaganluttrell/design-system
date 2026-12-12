@@ -68,8 +68,10 @@ The core 12: Button, Input, Field, Select, Checkbox, Switch, Dialog, Dropdown Me
 Picked from side-by-side mockups on 2026-12-12. Follow them unless a screen has a strong reason not to.
 
 - **Lists of records are dense rows, not cards.** About 60px per row, hairline `border` between rows. Two lines on the left (the name in semibold, details in `label`), the value and status right-aligned. Fit more on screen; let space and alignment do the grouping.
-- **On a phone, the main action is pinned to the bottom.** A full-width `primary` button in a bar with a `border` top edge, always in thumb reach, whatever the screen scrolls to. One per screen. Wider screens: not decided yet.
+- **The main action is pinned to the bottom, at every width.** A bar with a `border` top edge that stays put whatever the screen scrolls to. On a phone the `primary` button fills the width, in thumb reach; on wider screens the bar spans the content column and the buttons sit on its right, `primary` last. One `primary` per screen.
 - **Settings and form sections sit in bordered boxes.** A `label` heading above each group; inside, rows of at least 52px separated by hairlines, in a box with `border`, `radius` and `card` background. Lists of records stay flat; groups of settings get a box.
+- **Failure shows on the thing that failed.** Give that element a `destructive` edge and put one line under it saying what broke and what to do next ("Declined by the bank. Try again, or change the card."). The main action's label changes in place ("Try again"). No banners: they push the screen down and sit far from the problem.
+- **Empty screens get a centred prompt.** A muted outline icon, a `heading` naming what's missing, one plain line, and one `outline` button that fills the gap ("Add a booking"). The header and its controls stay exactly where they are.
 
 ## Iconography
 

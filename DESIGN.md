@@ -21,7 +21,7 @@ Listed in priority order. When two clash, the higher one wins, except that nothi
 
 ## Colour
 
-Light and dark, following the device. Greys do almost all the work (`background`, `foreground`, `muted`, `border`, `input`). The main action is `primary`: solid black in light, near-white in dark.
+Light and dark, following the device: set the `.dark` class from `prefers-color-scheme` and update it when the setting changes. No in-app theme switch. Greys do almost all the work (`background`, `foreground`, `muted`, `border`, `input`). The main action is `primary`: solid black in light, near-white in dark.
 
 Colour means status. The 16 ANSI terminal colours are the raw palette (`ansi-*`), retuned per theme so every normal colour reads as text at 4.5:1 or more. Components use roles, never raw ANSI:
 

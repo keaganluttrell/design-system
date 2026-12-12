@@ -87,7 +87,7 @@
           "color-chart-5": "var(--chart-5)",
           "radius-sm": "4px",
           "radius-xl": "8px",
-          "shadow-float": "var(--shadow-float-value)",
+          "shadow-float": "var(--float-shadow)",
           "ease-out": "cubic-bezier(0.2, 0, 0, 1)"
         },
         "light": {
@@ -138,7 +138,7 @@
           "chart-4": "var(--ansi-bright-magenta)",
           "chart-5": "var(--ansi-bright-cyan)",
           "radius": "6px",
-          "shadow-float-value": "0 8px 24px -8px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.08)"
+          "float-shadow": "0 8px 24px -8px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.08)"
         },
         "dark": {
           "background": "oklch(0.145 0 0)",
@@ -187,7 +187,7 @@
           "chart-3": "var(--ansi-bright-yellow)",
           "chart-4": "var(--ansi-bright-magenta)",
           "chart-5": "var(--ansi-bright-cyan)",
-          "shadow-float-value": "0 8px 24px -8px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5)"
+          "float-shadow": "0 8px 24px -8px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5)"
         }
       },
       "css": {

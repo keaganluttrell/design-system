@@ -21,9 +21,11 @@ light.radius = radius.radius;
 theme["radius-sm"] = radius["radius-sm"];
 theme["radius-xl"] = radius["radius-xl"];
 for (const t of tokens.shadow.tokens) {
-  light[`${t.name}-value`] = t.value.light;
-  dark[`${t.name}-value`] = t.value.dark;
-  theme[t.name] = `var(--${t.name}-value)`;
+  // raw value lives outside Tailwind's --shadow-* namespace, so it never becomes a utility of its own
+  const raw = t.name.replace(/^shadow-(.+)$/, "$1-shadow");
+  light[raw] = t.value.light;
+  dark[raw] = t.value.dark;
+  theme[t.name] = `var(--${raw})`;
 }
 theme["ease-out"] = tokens.easing.tokens.find((t) => t.name === "ease-out").value;
 

@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+/* Keagan design system — component styles. Every value is a token. */
+html, body { margin: 0; background: var(--background); color: var(--foreground); font: 400 16px/24px var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+.k-stage { padding: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.k-col { display: grid; gap: var(--space-2); }
+.k-note { font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+
+/* Focus: one ring everywhere */
+.k-btn:focus-visible, .k-input:focus-visible, .k-select:focus-visible, .k-check:focus-visible, .k-switch:focus-visible, .k-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Button: a fixed frame. Width is set for the longest label it will ever show. */
+.k-btn { display: inline-grid; place-items: center; height: 40px; padding: 0 var(--space-4); border-radius: var(--radius); border: 1px solid transparent; font: 600 16px/24px var(--font-sans); cursor: pointer; white-space: nowrap; transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-press) var(--ease-out); }
+.k-btn:active { transform: translateY(1px) scale(0.98); }
+.k-btn > * { grid-area: 1 / 1; }
+.k-btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.k-btn-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.k-btn-outline { background: var(--background); color: var(--foreground); border-color: var(--input); }
+.k-btn-ghost { background: transparent; color: var(--foreground); }
+.k-btn-ghost:hover, .k-btn-outline:hover { background: var(--accent); }
+.k-btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.k-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.k-btn-icon { width: 40px; padding: 0; }
+.k-tick { display: inline-flex; align-items: center; gap: var(--space-2); }
+.k-tick svg { animation: k-pop var(--duration-move) var(--ease-out); }
+@keyframes k-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Field = label + control + message. The message line is always reserved, so errors never push the layout. */
+.k-field { display: grid; gap: var(--space-1); width: 280px; }
+.k-label { font: 600 12px/16px var(--font-sans); color: var(--foreground); }
+.k-msg { min-height: 16px; font: 400 12px/16px var(--font-sans); color: var(--muted-foreground); }
+.k-field[data-invalid] .k-msg { color: var(--destructive); }
+.k-field[data-invalid] .k-input { border-color: var(--destructive); }
+.k-input, .k-select { height: 40px; width: 100%; padding: 0 var(--space-3); border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: var(--foreground); font: 400 16px/24px var(--font-sans); }
+.k-input::placeholder { color: var(--muted-foreground); }
+.k-select { display: flex; align-items: center; justify-content: space-between; text-align: left; cursor: pointer; }
+.k-select svg { color: var(--muted-foreground); flex: none; }
+
+/* Checkbox and switch */
+.k-row { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.k-check { appearance: none; margin: 0; width: 20px; height: 20px; border: 1px solid var(--input); border-radius: var(--radius-sm); background: var(--background); display: grid; place-items: center; cursor: pointer; }
+.k-check:checked { background: var(--primary); border-color: var(--primary); }
+.k-check:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--primary-foreground); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.k-switch { appearance: none; margin: 0; width: 40px; height: 24px; border-radius: 12px; background: var(--input); position: relative; cursor: pointer; transition: background-color var(--duration-move) var(--ease-out); }
+.k-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 10px; background: var(--background); transition: transform var(--duration-move) var(--ease-out); }
+.k-switch:checked { background: var(--primary); }
+.k-switch:checked::after { transform: translateX(16px); }
+
+/* Floating layers: the only things with a shadow */
+.k-float { background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.k-menu { width: 220px; padding: var(--space-1); }
+.k-item { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; }
+.k-item:hover, .k-item[data-active] { background: var(--accent); color: var(--accent-foreground); }
+.k-item kbd { font: 400 12px/16px var(--font-sans); color: var(--muted-foreground); }
+.k-item[data-danger] { color: var(--destructive); }
+.k-sep { height: 1px; margin: var(--space-1) calc(-1 * var(--space-1)); background: var(--border); }
+.k-dialog { width: 400px; max-width: 100%; padding: var(--space-6); border-radius: var(--radius-xl); display: grid; gap: var(--space-4); }
+.k-dialog h3 { margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; }
+.k-dialog p { margin: 0; color: var(--muted-foreground); }
+.k-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.k-scrim { padding: var(--space-6); background: color-mix(in oklab, var(--foreground) 12%, var(--background)); display: grid; place-items: center; }
+.k-pop { width: 260px; padding: var(--space-4); display: grid; gap: var(--space-2); }
+
+/* Table */
+.k-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); width: 100%; }
+.k-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.k-table th { text-align: left; font: 600 12px/16px var(--font-sans); color: var(--muted-foreground); background: var(--muted); padding: var(--space-2) var(--space-3); }
+.k-table td { padding: var(--space-3); border-top: 1px solid var(--border); }
+.k-table .num { text-align: right; white-space: nowrap; }
+.k-table tbody tr:hover { background: var(--muted); }
+.k-status { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 16px; }
+.k-status::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--muted-foreground); }
+.k-status[data-tone="success"]::before { background: var(--success); }
+.k-status[data-tone="destructive"] { color: var(--destructive); }
+.k-status[data-tone="destructive"]::before { background: var(--destructive); }
+
+/* Tabs: every tab is the width of its bold label, so selection never shifts its neighbours */
+.k-tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); background: var(--muted); border-radius: var(--radius); }
+.k-tab { display: inline-grid; height: 32px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); font: 400 14px/32px var(--font-sans); cursor: pointer; }
+.k-tab::after { content: attr(data-label); grid-area: 1 / 1; font-weight: 600; visibility: hidden; height: 0; }
+.k-tab > span { grid-area: 1 / 1; }
+.k-tab[aria-selected="true"] { background: var(--background); color: var(--foreground); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+
+/* Skeleton: the exact frame of what will load */
+.k-skel { background: var(--muted); border-radius: var(--radius-sm); animation: k-pulse 1.6s ease-in-out infinite; }
+@keyframes k-pulse { 50% { opacity: 0.55; } }
+.k-card { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

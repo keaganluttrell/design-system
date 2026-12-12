@@ -1,0 +1,80 @@
+# Keagan design system
+
+The default look and behaviour for every app Keagan builds. Apps only, not marketing websites. It sits on [shadcn/ui](https://ui.shadcn.com) with Base UI primitives and adds five principles, a tuned token set and a core of 12 components. Its main reader is the AI building the app: apply everything here without being asked.
+
+## Principles
+
+Listed in priority order. When two clash, the higher one wins, except that nothing may break a fixed frame or hide a failure to look simpler.
+
+1. **Elegance by subtraction.** Decide the one thing the app does, then cut until only what it needs is left. Test: remove this element. Does anything the user needs break? If not, it goes.
+2. **Simple.** One obvious way to do each thing. No redundant information, no duplicate calls to action.
+3. **Intuitive.** Usable without reading anything. If it needs a tooltip to be understood, redesign it first.
+4. **Quiet success, loud failure.** From the Unix rules of silence and repair. Success gets a small, felt confirmation inside the thing that was pressed. Failure is red, says what broke and what to do next, and stays until fixed.
+5. **Fixed frames, live content.** Like a cockpit display, every interactive element keeps its size and position for its whole life. Only its content changes. Size every frame for its longest value and use tabular figures, so a person can tap the same spot again and again.
+
+## Content
+
+- Short, plain, specific. Labels are verbs that say what happens: "Cancel stay", not "OK".
+- Errors name the problem and the fix: "Phone needs 10 digits. Add the area code."
+- No success banners, no "Great job!". A tick is enough.
+- Sentence case everywhere. Numbers as digits.
+
+## Colour
+
+Light and dark, following the device. Greys do almost all the work (`background`, `foreground`, `muted`, `border`, `input`). The main action is `primary`: solid black in light, near-white in dark.
+
+Colour means status. The 16 ANSI terminal colours are the raw palette (`ansi-*`), retuned per theme so every normal colour reads as text at 4.5:1 or more. Components use roles, never raw ANSI:
+
+| Role | From | Use |
+| --- | --- | --- |
+| `destructive` | `ansi-red` | Failure and destructive actions. Always visible. |
+| `success` | `ansi-green` | A tick or dot, sparingly. Never a banner. |
+| `warning` | `ansi-yellow` | Needs attention, nothing failed. |
+| `info` | `ansi-blue` | Neutral notice. Rare. |
+| `chart-1`…`chart-5` | bright blue, green, yellow, magenta, cyan | Chart series. Red is never a series. |
+
+An app may retune the 16 ANSI values like a terminal theme; the roles never change.
+
+## Type
+
+Inter, 4 sizes, 2 weights (400 and 600). Apps self-host Inter and preload it with a size-matched fallback, so text never jumps when the font arrives. Tabular figures are on by default.
+
+| Style | Size | Tailwind | Use |
+| --- | --- | --- | --- |
+| `label` | 12/16 | `text-xs` | Labels, captions, meta |
+| `body` | 16/24 | `text-base` | Body and every input (16px stops iPhone zoom) |
+| `heading` | 20/28 | `text-xl font-semibold` | Headings |
+| `display` | 28/32 | `text-[28px] leading-8 font-semibold` | The one big number or title per screen |
+
+Hierarchy comes from spacing and grey tone first, size second. Add a 14px step only when an app's density demands it.
+
+## Space, shape, depth, motion
+
+- **Spacing:** a 4px grid, seven steps: `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-6` 24 · `space-8` 32 · `space-12` 48. Nothing else.
+- **Radius:** `radius` 6px is the base (`rounded-lg`, what shadcn components use); `radius-sm` 4px for checkboxes (`rounded-sm`); `radius-xl` 8px for dialogs (`rounded-xl`).
+- **Depth:** the page is flat. Layers separate with `border`. `shadow-float` is the only shadow and means "on top, and temporary": menus, popovers, dialogs.
+- **Motion:** quick and mechanical. Press-down `duration-press` (100ms); enter and exit `duration-move` (200ms) on `ease-out`, no bounce. Reduced motion makes every change instant. iPhone web apps cannot vibrate, so the felt confirmation comes from motion.
+
+## Components
+
+The core 12: Button, Input, Field, Select, Checkbox, Switch, Dialog, Dropdown Menu, Popover, Table, Tabs, Skeleton. Add anything else from shadcn only when an app needs it. Every component obeys the principles:
+
+- Sized for its longest state. Loading, success and error change content, never size or position.
+- No toasts. Success is a tick in place; errors sit where they happened.
+- No standalone spinners. Loading shows inside the frame ("Pay $1,250" becomes "Paying…") or as a Skeleton shaped like what loads.
+
+## Iconography
+
+shadcn's default, Lucide, at 16px with a 1.5px stroke, in `currentColor`. An icon stands alone only when its meaning is universal (close, chevrons, search); otherwise it sits beside a label.
+
+## In code
+
+Tokens become Tailwind classes through the installed theme. Use these, never raw values:
+
+- Surfaces and text: `bg-background`, `text-foreground`, `bg-card`, `bg-muted`, `text-muted-foreground`, `border-border`, `border-input`.
+- Main action: `bg-primary text-primary-foreground`. Failure: `text-destructive`, `bg-destructive text-destructive-foreground`.
+- Status: `text-success`, `text-warning`, `text-info`, each with a `-foreground` pair for filled surfaces.
+- Floating layers: `shadow-float`. No other shadow utilities.
+- Motion: `duration-100` for press, `duration-200` for enter and exit, always with `ease-out`.
+- Spacing: only `1`, `2`, `3`, `4`, `6`, `8`, `12` (for example `gap-2`, `p-4`, `mt-8`).
+- Type: the four styles above; weights `font-normal` and `font-semibold` only.

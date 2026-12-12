@@ -1,0 +1,46 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 288px; background: var(--background); overflow: hidden; }
+  .wrap { position: relative; width: 960px; height: 288px; }
+  svg { position: absolute; inset: 0; }
+  .tile { rx: var(--radius); }
+  .ink { fill: var(--primary); }
+  .m { fill: var(--muted); }
+  .s { fill: var(--border); }
+  .b { fill: var(--input); }
+  .red { fill: var(--destructive); }
+  .text { position: absolute; left: 32px; bottom: 32px; width: 896px; }
+  .name { margin: 0; font: 600 64px/0.95 var(--font-sans); letter-spacing: -0.03em; color: var(--foreground); }
+  .tag { margin: 8px 0 0; font: 400 14px/20px var(--font-sans); color: var(--muted-foreground); }
+</style></head>
+<body>
+<div class="wrap">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!-- blocks: primary (4x2 slab), muted, border, input, destructive (one tile) -->
+    <!-- arrangement: top-band skeleton, a flush 12-column panel of fixed frames bleeding off the top edge -->
+    <!-- pattern: tiles cut by radius tokens, some merged two-wide - fixed frames, live content: a cockpit panel -->
+    <!-- scales: gap space-2 (8px), insets space-8 (32px), corners radius (6px) -->
+    <rect class="tile m" x="32.0" y="-16" width="142.7" height="56"/>
+    <rect class="tile s" x="182.7" y="-16" width="67.3" height="56"/>
+    <rect class="tile ink" x="258.0" y="-16" width="293.3" height="120"/>
+    <rect class="tile m" x="559.3" y="-16" width="67.3" height="56"/>
+    <rect class="tile b" x="634.7" y="-16" width="142.7" height="56"/>
+    <rect class="tile s" x="785.3" y="-16" width="67.3" height="56"/>
+    <rect class="tile red" x="860.7" y="-16" width="67.3" height="56"/>
+    <rect class="tile b" x="32.0" y="48" width="67.3" height="56"/>
+    <rect class="tile m" x="107.3" y="48" width="142.7" height="56"/>
+    <rect class="tile s" x="559.3" y="48" width="142.7" height="56"/>
+    <rect class="tile m" x="710.0" y="48" width="67.3" height="56"/>
+    <rect class="tile m" x="785.3" y="48" width="142.7" height="56"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Keagan design system</h1>
+    <p class="tag">Quiet success, loud failure. Frames that never move.</p>
+  </div>
+</div>
+<script>/* static */</script>
+</body>
+</html>

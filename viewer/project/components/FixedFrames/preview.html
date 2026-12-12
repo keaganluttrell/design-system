@@ -1,0 +1,32 @@
+<!-- @dsCard group="Principles" height=200 subtitle="Principle 5. Tap › repeatedly without moving" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div class="k-stage" style="display:grid;gap:16px">
+  <div class="k-col">
+    <span class="k-label">Fixed: chevrons stay put</span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="k-btn k-btn-outline k-btn-icon" id="prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4L6 8l4 4"/></svg></button>
+      <span id="mon" style="display:inline-block;width:9.5ch;text-align:center;font-weight:600"></span>
+      <button class="k-btn k-btn-outline k-btn-icon" id="next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg></button>
+    </div>
+  </div>
+  <div class="k-col">
+    <span class="k-label" style="color:var(--muted-foreground)">Not this: the chevron moves with the word</span>
+    <div style="display:flex;align-items:center;gap:8px;color:var(--muted-foreground)">
+      <span class="k-btn k-btn-outline k-btn-icon" style="pointer-events:none">‹</span><span id="bad" style="font-weight:600"></span><span class="k-btn k-btn-outline k-btn-icon" style="pointer-events:none">›</span>
+    </div>
+  </div>
+</div>
+<script>
+{
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'], i=8;
+  function show(){ document.getElementById('mon').textContent=M[i]; document.getElementById('bad').textContent=M[i]; }
+  document.getElementById('next').onclick=function(){ i=(i+1)%12; show(); };
+  document.getElementById('prev').onclick=function(){ i=(i+11)%12; show(); };
+  show();
+}
+</script>
+</body>
+</html>

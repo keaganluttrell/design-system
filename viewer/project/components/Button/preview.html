@@ -1,0 +1,27 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Fixed frame: the label changes, the button never moves" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div class="k-stage">
+  <div class="k-col">
+    <button class="k-btn k-btn-primary" id="pay" style="width:168px"><span id="payLabel">Pay $1,250</span></button>
+    <span class="k-note">Tap it. Same frame for Pay, Paying… and Paid.</span>
+  </div>
+  <button class="k-btn k-btn-secondary">Save draft</button>
+  <button class="k-btn k-btn-outline">Cancel</button>
+  <button class="k-btn k-btn-ghost">Skip</button>
+  <button class="k-btn k-btn-destructive">Delete stay</button>
+  <button class="k-btn k-btn-primary" disabled>Disabled</button>
+</div>
+<script>
+{
+  var b=document.getElementById('pay'), l=document.getElementById('payLabel'), busy=false;
+  b.addEventListener('click',function(){
+    if(busy) return; busy=true; l.textContent='Paying\u2026';
+    setTimeout(function(){ l.innerHTML='<span class="k-tick">'+'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>'+'Paid</span>'; setTimeout(function(){ l.textContent='Pay $1,250'; busy=false; },1600); },900);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,17 +1,11 @@
 {
   "name": "@keagan/design-system",
-  "version": "0.1.0",
-  "description": "Terminal-first design tokens. ANSI palette. Monospace. No framework.",
-  "main": "tokens/index.css",
-  "files": [
-    "tokens/"
-  ],
-  "keywords": [
-    "design-system",
-    "design-tokens",
-    "terminal",
-    "ansi",
-    "monospace"
-  ],
+  "version": "0.2.0",
+  "private": true,
+  "description": "Keagan's app design system as a shadcn registry.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  },
   "license": "MIT"
 }

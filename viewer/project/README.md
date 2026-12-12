@@ -61,6 +61,14 @@ The core 12: Button, Input, Field, Select, Checkbox, Switch, Dialog, Dropdown Me
 - No toasts. Success is a tick in place; errors sit where they happened.
 - No standalone spinners. Loading shows inside the frame ("Pay $1,250" becomes "Paying…") or as a Skeleton shaped like what loads.
 
+## Patterns
+
+Picked from side-by-side mockups on 2026-12-12. Follow them unless a screen has a strong reason not to.
+
+- **Lists of records are dense rows, not cards.** About 60px per row, hairline `border` between rows. Two lines on the left (the name in semibold, details in `label`), the value and status right-aligned. Fit more on screen; let space and alignment do the grouping.
+- **On a phone, the main action is pinned to the bottom.** A full-width `primary` button in a bar with a `border` top edge, always in thumb reach, whatever the screen scrolls to. One per screen. Wider screens: not decided yet.
+- **Settings and form sections sit in bordered boxes.** A `label` heading above each group; inside, rows of at least 52px separated by hairlines, in a box with `border`, `radius` and `card` background. Lists of records stay flat; groups of settings get a box.
+
 ## Iconography
 
 shadcn's default, Lucide, at 16px with a 1.5px stroke, in `currentColor`. An icon stands alone only when its meaning is universal (close, chevrons, search); otherwise it sits beside a label.

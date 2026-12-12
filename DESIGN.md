@@ -72,6 +72,10 @@ Picked from side-by-side mockups on 2026-12-12. Follow them unless a screen has 
 - **Settings and form sections sit in bordered boxes.** A `label` heading above each group; inside, rows of at least 52px separated by hairlines, in a box with `border`, `radius` and `card` background. Lists of records stay flat; groups of settings get a box.
 - **Failure shows on the thing that failed.** Give that element a `destructive` edge and put one line under it saying what broke and what to do next ("Declined by the bank. Try again, or change the card."). The main action's label changes in place ("Try again"). No banners: they push the screen down and sit far from the problem.
 - **Empty screens get a centred prompt.** A muted outline icon, a `heading` naming what's missing, one plain line, and one `outline` button that fills the gap ("Add a booking"). The header and its controls stay exactly where they are.
+- **Phone navigation is a tab bar along the bottom.** Up to five top-level sections, icon over a `label`, the current one in `foreground` and semibold, the rest in `muted-foreground`. Tabs show on top-level screens only; a screen opened from one (a detail, a form) replaces the tab bar with its pinned action bar and a back button in the header.
+- **Forms go one step at a time.** One topic per step, asked as a question in the `heading` ("When is Riley staying?"). A segmented progress bar and "Step 2 of 3" sit under the header; back is in the header; the pinned action names the next step ("Next: review"). The last step is a review of everything before the `primary` action commits it. A form with a single topic is just that one step.
+- **Destructive actions are confirmed first.** A dialog whose title is the question naming the thing ("Cancel Sam Ortiz's stay?"), one line saying exactly what will happen, the safe `outline` button on the left and the `destructive` button on the right, each named with a verb.
+- **Search sits behind an icon at the right of the header.** Tapping it turns the header into the search field at the same height, so nothing below moves (principle 5).
 
 ## Iconography
 

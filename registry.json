@@ -7,10 +7,8 @@
       "name": "app-defaults",
       "type": "registry:item",
       "title": "Keagan app defaults",
-      "description": "Everything a new app needs: theme, Inter, the core 12 components and DESIGN.md.",
+      "description": "The core 12 components and DESIGN.md. Install theme and font-inter after it.",
       "registryDependencies": [
-        "keaganluttrell/design-system/theme",
-        "keaganluttrell/design-system/font-inter",
         "button",
         "input",
         "field",

@@ -38,10 +38,10 @@ const registry = {
       name: "app-defaults",
       type: "registry:item",
       title: "Keagan app defaults",
-      description: "Everything a new app needs: theme, Inter, the core 12 components and DESIGN.md.",
+      // The theme and font are installed after this, as their own step: when shadcn installs them in the same
+      // tree as its components, its default cssVars and font overwrite theirs (tested with shadcn 4.24.1).
+      description: "The core 12 components and DESIGN.md. Install theme and font-inter after it.",
       registryDependencies: [
-        `${REPO}/theme`,
-        `${REPO}/font-inter`,
         "button", "input", "field", "select", "checkbox", "switch",
         "dialog", "dropdown-menu", "popover", "table", "tabs", "skeleton",
       ],

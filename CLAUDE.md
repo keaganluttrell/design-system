@@ -14,4 +14,5 @@ Personal design system for Keagan's apps, published as a shadcn GitHub registry.
 - `viewer/project/` mirrors the files of the Keagan design system page (a Design System artifact). After a change, publish those files to it too, so the page and the repo match.
 
 ## Testing a change
-- Install into a scratch shadcn app before merging: `npx shadcn@latest add keaganluttrell/design-system/app-defaults#<branch>` and build the app.
+- Install into a scratch shadcn app (Vite, Base UI, nova preset) before merging, with both commands from README.md, each address ending in `#<branch>`. Build the app, then check `src/index.css` has the theme's values (`--radius: 6px`, `--font-sans` on Inter), not shadcn's defaults.
+- Keep `theme` and `font-inter` out of `app-defaults`' registryDependencies: installed in one tree with shadcn's components, shadcn's defaults overwrite them. Refs are also not inherited across dependencies, so an unpinned same-repo dependency resolves at main.

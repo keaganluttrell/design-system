@@ -11,11 +11,12 @@ In a project set up with shadcn:
 
 ```bash
 npx shadcn@latest add keaganluttrell/design-system/app-defaults
+npx shadcn@latest add keaganluttrell/design-system/theme keaganluttrell/design-system/font-inter
 ```
 
-That installs the theme, Inter, the core 12 components and `DESIGN.md` at the project root. Point the app's `CLAUDE.md` at `DESIGN.md`.
+The first installs the core 12 components and `DESIGN.md` at the project root. The second installs the theme and Inter. Run them in this order, as two commands: installed together with the components, shadcn's defaults overwrite the theme and font. Point the app's `CLAUDE.md` at `DESIGN.md`.
 
-Pin a version with `#v0.2.0` at the end of the address.
+Pin a version with `#v0.2.0` at the end of each address.
 
 ## What's here
 

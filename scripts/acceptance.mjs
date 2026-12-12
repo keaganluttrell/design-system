@@ -57,7 +57,7 @@ for (const c of ["button", "input", "field", "select", "checkbox", "switch", "di
 }
 expect(/--radius:\s*6px/.test(indexCss), "--radius is 6px");
 expect(/--font-sans:\s*'Inter Variable'/.test(indexCss), "--font-sans is Inter");
-for (const c of ["text-sm", "font-medium", "shadow-md", "rounded-md"]) expect(!new RegExp(`\\.${c}\\{`).test(distCss), `off-system class .${c} has no CSS`);
+for (const c of ["text-sm", "font-medium", "shadow-md", "rounded-md", "bg-red-500"]) expect(!new RegExp(`\\.${c}\\{`).test(distCss), `off-system class .${c} has no CSS`);
 for (const c of ["text-body", "font-semibold", "shadow-float", "rounded-lg", "h-control"]) expect(new RegExp(`\\.${c}\\{`).test(distCss), `system class .${c} exists`);
 
 // 5. In the browser.

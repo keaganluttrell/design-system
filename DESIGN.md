@@ -181,11 +181,12 @@ shadcn's default, Lucide, at 16px with its default stroke, in `currentColor`. An
 
 ## In code
 
-Tokens become Tailwind classes through the installed theme. Use these, never raw values. Classes outside this list do not exist in an app with the theme: `text-sm`, `font-medium`, `shadow-md` or `rounded-md` produce no CSS.
+Tokens become Tailwind classes through the installed theme. Use these, never raw values. Classes outside this list do not exist in an app with the theme: `text-sm`, `font-medium`, `shadow-md`, `rounded-md` or `bg-red-500` produce no CSS. Arbitrary values (`text-[13px]`, `bg-[#f00]`) still compile, so never write them.
 
 - Surfaces and text: `bg-background`, `text-foreground`, `bg-card`, `bg-muted`, `text-muted-foreground`, `border-border`, `border-input`.
 - Main action: `bg-primary text-primary-foreground`. Failure: `text-destructive`, `bg-destructive text-destructive-foreground`.
 - Status: `text-success`, `text-warning`, `text-info`, each with a `-foreground` pair for filled surfaces.
+- No Tailwind palette colours, and no black or white: they ignore dark mode. The one exception is the dialog scrim, `bg-black/30`.
 - Type: `text-label`, `text-body`, `text-heading`, `text-display`; weights `font-normal` and `font-semibold`.
 - Controls: `h-control` (or `size-control`) for anything tappable.
 - Radius: `rounded-sm`, `rounded-lg`, `rounded-xl`, `rounded-full`.

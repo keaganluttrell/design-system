@@ -24,4 +24,5 @@ Personal design system for Keagan's apps, published as a shadcn GitHub registry.
 - Before merging, also run `npm test -- --ref <branch>` once the branch is pushed: it installs from GitHub exactly as an app would.
 
 ## The claude.ai page
-- `viewer/project/` mirrors the files of the Keagan design system page (a Design System artifact). After a change, publish those files to it too, so the page and the repo match. The page's own index (`project/design-system.json`) is written last, with `libraries: []`.
+- `viewer/project/` mirrors the files of the Keagan design system page (a Design System artifact). After a change, publish those files to it too, so the page and the repo match.
+- The page can be edited directly on claude.ai, and nothing here notices. Before publishing, read the page's files and diff them against the last published commit's `viewer/project/`; carry any hand edits into their source (`DESIGN.md`, `tokens.json`, a `preview.html`) first, or the publish overwrites them. The page's own index (`project/design-system.json`) is written last, with `libraries: []`.

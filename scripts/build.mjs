@@ -53,11 +53,15 @@ const weights = [...new Set(tokens.type.groups.flatMap((g) => g.styles.map((s) =
 const weightName = { 400: "normal", 600: "semibold" };
 
 // Lock: every Tailwind default outside the system is set to `initial`, so classes like
-// text-sm, font-medium, shadow-md or rounded-md do not exist and cannot creep in.
+// text-sm, font-medium, shadow-md, rounded-md or bg-red-500 do not exist and cannot creep in.
+// Black and white stay: the dialog scrim is bg-black/30.
 // Keys are set one by one, not as namespace resets: shadcn writes new keys after existing
 // ones, so a reset like --radius-*: initial would also wipe the allowed values.
 const twTheme = readFileSync(join(ROOT, "node_modules/tailwindcss/theme.css"), "utf8");
-const defaults = [...twTheme.matchAll(/^\s*--((?:text|font-weight|radius|shadow|inset-shadow|drop-shadow|text-shadow)-[a-z0-9]+(?:--[a-z-]+)?):/gm)].map((m) => m[1]);
+const defaults = [
+  ...twTheme.matchAll(/^\s*--((?:text|font-weight|radius|shadow|inset-shadow|drop-shadow|text-shadow)-[a-z0-9]+(?:--[a-z-]+)?):/gm),
+  ...twTheme.matchAll(/^\s*--(color-[a-z]+-\d+):/gm),
+].map((m) => m[1]);
 const allowed = new Set([
   ...Object.keys(textStyles),
   ...weights.map((w) => `font-weight-${weightName[w]}`),

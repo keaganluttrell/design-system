@@ -94,7 +94,7 @@ export function App() {
       </Table>
       <Skeleton id="skeleton" className="h-4 w-40" />
       {/* Off-system classes: the theme must leave these without any CSS. */}
-      <div id="forbidden" className="text-sm font-medium shadow-md rounded-md">forbidden</div>
+      <div id="forbidden" className="text-sm font-medium shadow-md rounded-md bg-red-500">forbidden</div>
     </main>
   )
 }

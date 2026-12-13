@@ -194,3 +194,4 @@ Tokens become Tailwind classes through the installed theme. Use these, never raw
 - Motion: `duration-100` for press, `duration-200` for enter and exit, always with `ease-out`.
 - Spacing: only `1`, `2`, `3`, `4`, `6`, `8`, `12` (for example `gap-2`, `p-4`, `mt-8`).
 - Merge classes with `cn` from `@/lib/utils`. It knows the type scale; a plain class merger drops `text-label` next to a text colour.
+- `npm run lint` checks all of this, through `eslint.design.js`. Fix what it reports; never turn a rule off.

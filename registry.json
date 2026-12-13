@@ -7,12 +7,15 @@
       "name": "app-defaults",
       "type": "registry:item",
       "title": "Keagan app defaults",
-      "description": "The core 12 components, built to DESIGN.md, and DESIGN.md itself. Install theme and font-inter after it.",
+      "description": "The core 12 components, built to DESIGN.md, DESIGN.md itself and its ESLint rules. Install theme and font-inter after it.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2",
         "lucide-react@^1.91.0"
+      ],
+      "devDependencies": [
+        "eslint-plugin-better-tailwindcss@^4.12.0"
       ],
       "files": [
         {
@@ -79,6 +82,11 @@
           "path": "DESIGN.md",
           "type": "registry:file",
           "target": "~/DESIGN.md"
+        },
+        {
+          "path": "eslint.design.js",
+          "type": "registry:file",
+          "target": "~/eslint.design.js"
         }
       ]
     },

@@ -3,9 +3,9 @@
 //   node scripts/acceptance.mjs                 install this checkout (built locally with `shadcn build`)
 //   node scripts/acceptance.mjs --ref <branch>  install from GitHub at that branch or tag (needs it pushed)
 //   --keep                                      leave the app in .scratch/app
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { chromium } from "playwright";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -45,6 +45,20 @@ for (const step of items) shadcn("add", ...step, "-y", "--overwrite");
 cpSync(join(ROOT, "scripts/acceptance/App.tsx"), join(APP, "src/App.tsx"));
 console.log("Building the app…");
 run("npm", ["run", "build"]);
+
+// The app's lint, wired up as the README says: our own components pass it, the probe line fails it.
+const eslintConfig = join(APP, "eslint.config.js");
+writeFileSync(eslintConfig, readFileSync(eslintConfig, "utf8")
+  .replace(/(import [^\n]+\n)(?!import)/, `$1import design from './eslint.design.js'\n`)
+  .replace(/,?\n\]\)\s*$/, ",\n  design,\n])\n"));
+const eslint = spawnSync(join(APP, "node_modules/.bin/eslint"), ["--format", "json", "src"], { cwd: APP, encoding: "utf8" });
+expect(eslint.stdout.startsWith("["), "the app's ESLint runs with the design lint added", eslint.stderr.split("\n").find((l) => /Error/.test(l)));
+const lint = eslint.stdout.startsWith("[") ? JSON.parse(eslint.stdout) : [];
+const lintHits = lint.flatMap((f) => f.messages.map((m) => ({ file: relative(APP, f.filePath), line: m.line, rule: m.ruleId, text: m.message })));
+const probeLine = readFileSync(join(APP, "src/App.tsx"), "utf8").split("\n").findIndex((l) => l.includes('id="forbidden"')) + 1;
+const designHits = lintHits.filter((h) => h.rule?.startsWith("better-tailwindcss/"));
+expect(designHits.every((h) => h.file === "src/App.tsx" && h.line === probeLine), "the 12 components pass the app's design lint", designHits.filter((h) => h.line !== probeLine).map((h) => `${h.file}:${h.line} ${h.text}`).join("; "));
+expect(designHits.length === 8, "the design lint reports all 8 off-system classes on the probe line", `${designHits.length}: ${designHits.map((h) => h.text).join("; ")}`);
 
 // 4. Static checks on what was installed.
 const indexCss = readFileSync(join(APP, "src/index.css"), "utf8");

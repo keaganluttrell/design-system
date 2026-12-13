@@ -14,9 +14,22 @@ npx shadcn@latest add keaganluttrell/design-system/app-defaults --overwrite
 npx shadcn@latest add keaganluttrell/design-system/theme keaganluttrell/design-system/font-inter
 ```
 
-The first installs the core 12 components (`components/ui/`), `cn` (`lib/utils.ts`) and `DESIGN.md` (at the project root). `--overwrite` replaces shadcn's own versions of these files. The second installs the theme and Inter. Run them as two commands: installed together with components, shadcn's defaults overwrite the theme and font. Point the app's `CLAUDE.md` at `DESIGN.md`.
+The first installs the core 12 components (`components/ui/`), `cn` (`lib/utils.ts`), `DESIGN.md` and `eslint.design.js` (both at the project root). `--overwrite` replaces shadcn's own versions of these files. The second installs the theme and Inter. Run them as two commands: installed together with components, shadcn's defaults overwrite the theme and font. Point the app's `CLAUDE.md` at `DESIGN.md`.
 
 The theme removes every Tailwind class outside the system, so off-system classes like `text-sm` or `shadow-md` produce no CSS.
+
+Then add the design lint to the app's `eslint.config.js`, once:
+
+```js
+import design from './eslint.design.js'
+
+export default defineConfig([
+  // ...the app's existing config
+  design,
+])
+```
+
+`npm run lint` then reports off-system classes, and the arbitrary values, black and white, spacing, durations and `dark:` overrides a theme cannot remove. It reads the theme from the CSS file named in `components.json`.
 
 Pin a version with `#v0.3.0` at the end of each address.
 
@@ -31,7 +44,8 @@ Pin a version with `#v0.3.0` at the end of each address.
 | `registry.json` | The installable registry. Generated |
 | `viewer/project/` | Files behind the claude.ai page. Everything but the previews, `Cover` and `FixedFrames` is generated |
 | `scripts/build.mjs` | Regenerates the files above |
-| `scripts/lint.mjs` | Fails on any class the system forbids |
+| `eslint.design.js` | The design lint for apps' ESLint. Installed with `app-defaults` |
+| `scripts/lint.mjs` | The same rules over this repo's components and previews |
 | `scripts/acceptance.mjs` | Installs into a fresh app and checks the rules in a browser |
 
 The May 2026 terminal-style version lives in the history at commit `689e96d`.

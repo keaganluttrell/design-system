@@ -111,12 +111,14 @@ const registry = {
       title: "Keagan app defaults",
       // No shadcn components and no same-repo dependencies: installed together, shadcn's
       // defaults overwrite a theme, and refs are not inherited across dependencies.
-      description: "The core 12 components, built to DESIGN.md, and DESIGN.md itself. Install theme and font-inter after it.",
+      description: "The core 12 components, built to DESIGN.md, DESIGN.md itself and its ESLint rules. Install theme and font-inter after it.",
       dependencies: runtimeDeps,
+      devDependencies: [`eslint-plugin-better-tailwindcss@^${pkg.devDependencies["eslint-plugin-better-tailwindcss"]}`],
       files: [
         ...componentFiles.map((f) => ({ path: `components/ui/${f}`, type: "registry:ui" })),
         { path: "lib/utils.ts", type: "registry:lib" },
         { path: "DESIGN.md", type: "registry:file", target: "~/DESIGN.md" },
+        { path: "eslint.design.js", type: "registry:file", target: "~/eslint.design.js" },
       ],
     },
     {

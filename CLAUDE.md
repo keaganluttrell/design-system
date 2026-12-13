@@ -7,6 +7,7 @@ Personal design system for Keagan's apps, published as a shadcn GitHub registry.
 - `DESIGN.md`: every rule, including each component's (`### <Name>` under Components). Principles in priority order; never weaken principles 4 (quiet success, loud failure) or 5 (fixed frames, live content).
 - `components/ui/*.tsx`: the 12 components, restyled from shadcn base-nova to DESIGN.md. Apps and the claude.ai page both run these files.
 - `lib/utils.ts`: `cn`, configured with the type scale. Add a type style to `tokens.json` and here together.
+- `eslint.design.js`: the class rules apps lint with (eslint-plugin-better-tailwindcss). `scripts/lint.mjs` imports its `restrict` list, so change a rule there once.
 - `viewer/project/components/<Name>/preview.html`, `Cover`, `FixedFrames`: hand-written page content.
 
 ## Generated: never hand-edit
@@ -17,6 +18,7 @@ Personal design system for Keagan's apps, published as a shadcn GitHub registry.
 - `app-defaults` has no shadcn components and no same-repo registryDependencies. Installed in one tree with shadcn's components, shadcn's defaults overwrite a theme and font; refs are not inherited across dependencies, so an unpinned same-repo dependency resolves at main. Theme and font install as a second command.
 - The theme removes off-system Tailwind defaults key by key (`--text-sm: initial`, ...), read from the installed `tailwindcss/theme.css`. Namespace resets (`--radius-*: initial`) would also wipe the allowed values, because shadcn writes new keys after existing ones.
 - shadcn's `css` field only takes declarations inside `@utility`, so no `@font-face` or extra `@theme` block can ship. The font fallback is `font-size-adjust` plus fixed line heights.
+- Apps lint with `eslint-plugin-better-tailwindcss`: `no-unknown-classes` reads the installed theme, so every class the theme removes is reported with no list to keep; `no-restricted-classes` takes our `restrict` patterns for what a theme cannot remove. shadcn cannot edit an app's `eslint.config.js`, so adding `design` there is a one-time manual step (README).
 - `bundle.js` carries React 19 and sets `window.React`/`ReactDOM`; the page's `libraries` stays `[]`. React 18 does not pass `ref` to function components, which breaks anchored popups.
 
 ## Testing a change

@@ -1,6 +1,6 @@
 # Keagan design system
 
-Personal design system for Keagan's apps, published as a shadcn GitHub registry. Version 0.3.0: still being refined from examples, not v1.
+Personal design system for Keagan's apps, published as a shadcn GitHub registry. Version 0.4.0: still being refined from examples, not v1.
 
 ## Sources of truth
 - `tokens.json`: every value. Shape follows the claude.ai Design System page (lists of `{name, value, usage}`).

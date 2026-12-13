@@ -1,6 +1,6 @@
 # Keagan design system
 
-My default look and behaviour for every app I build. Built on [shadcn/ui](https://ui.shadcn.com) with Base UI. Version 0.3.0, not v1 yet.
+My default look and behaviour for every app I build. Built on [shadcn/ui](https://ui.shadcn.com) with Base UI. Version 0.4.0, not v1 yet.
 
 - **Rules:** [DESIGN.md](DESIGN.md), the five principles and every token.
 - **Browse it:** the Keagan design system page on claude.ai, with live previews in light and dark.
@@ -31,7 +31,7 @@ export default defineConfig([
 
 `npm run lint` then reports off-system classes, and the arbitrary values, black and white, spacing, durations and `dark:` overrides a theme cannot remove. It reads the theme from the CSS file named in `components.json`.
 
-Pin a version with `#v0.3.0` at the end of each address.
+Pin a version with `#v0.4.0` at the end of each address.
 
 ## What's here
 

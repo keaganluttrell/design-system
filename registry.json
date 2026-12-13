@@ -94,7 +94,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Keagan theme",
-      "description": "Colours, type scale, radius, shadow, control size and motion from tokens.json (v0.3.0). Removes every Tailwind default outside the system.",
+      "description": "Colours, type scale, radius, shadow, control size and motion from tokens.json (v0.4.0). Removes every Tailwind default outside the system.",
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",

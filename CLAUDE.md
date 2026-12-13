@@ -23,6 +23,9 @@ Personal design system for Keagan's apps, published as a shadcn GitHub registry.
 - `npm run check`, then `npm test`: installs this checkout into a fresh shadcn app (Vite, Base UI, nova) with the README's commands, builds it, and checks sizes, type, theme values, fixed frames, tap areas, floating layers and reduced motion in Chromium on phone and desktop, light and dark. CI runs both on every push.
 - Before merging, also run `npm test -- --ref <branch>` once the branch is pushed: it installs from GitHub exactly as an app would.
 
+## Releasing
+- Bump `version` in `package.json` and `tokens.json` (and the README and this file). When main passes CI, the `tag` job creates `v<version>` at that commit. Cloud sessions cannot push tags, so never tag by hand from one.
+
 ## The claude.ai page
 - `viewer/project/` mirrors the files of the Keagan design system page (a Design System artifact). After a change, publish those files to it too, so the page and the repo match.
 - The page can be edited directly on claude.ai, and nothing here notices. Before publishing, read the page's files and diff them against the last published commit's `viewer/project/`; carry any hand edits into their source (`DESIGN.md`, `tokens.json`, a `preview.html`) first, or the publish overwrites them. The page's own index (`project/design-system.json`) is written last, with `libraries: []`.

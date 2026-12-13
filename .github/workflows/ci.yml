@@ -23,3 +23,26 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Installs this commit into a fresh shadcn app and checks DESIGN.md's rules in a browser.
       - run: npm test
+
+  # After the checks pass on main, tag the version in package.json if it has no tag yet.
+  # Releasing is a version bump; nobody pushes tags by hand.
+  tag:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag v<version>
+        run: |
+          tag="v$(node -p 'require("./package.json").version')"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "$tag"
+          git push origin "$tag"
